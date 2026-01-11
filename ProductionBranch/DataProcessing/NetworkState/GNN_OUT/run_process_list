@@ -1,0 +1,20 @@
+
+
+cat DATETIME | while read DT
+do
+	cat process_list | while read LINE
+	do
+
+		N=`echo $LINE | awk ' { print NF } '`
+		LINK=`echo $LINE | awk ' { print $1 } ' `
+
+
+		if [ $N -eq "2" ]
+		then
+			echo "2"
+			V=
+		else
+	
+		fi
+	done
+done

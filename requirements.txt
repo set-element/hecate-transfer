@@ -1,0 +1,4 @@
+torch
+numpy>=1.13
+tqdm
+gym>=0.10

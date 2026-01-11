@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+        <style>
+                * {
+                   box-sizing: border-box;
+                }
+                .imageColumn {
+                   float: left;
+                   width: 25%;
+                   padding: 10px;
+                }
+                h1{
+                   text-align: center;
+                }
+                </style>
+    <head>
+        <title>Hecate: Traffic Engineering with Intelligence</title>
+
+    </head>
+   <body>
+    <img src="{{url_for('static', filename='sunn-pic.png')}}" alt="esnet_image" width="1150" height="300">
+
+      <h1>Hecate: Traffic Engineering with Intelligence</h1>
+      <div class="alignRow">
+            <div class="imageColumn">
+              <img src="{{url_for('static', filename='analytics.png')}}" alt="Snow" style="width:40%">
+	      <a href="/understanding_data"><p>understanding your traffic</p></a>
+            </div>
+            <div class="imageColumn">
+              <img src="{{url_for('static', filename='d-icon.png')}}"alt="Forest" style="width:40%">
+              <p>Leverage State of the art AI</p>
+            </div>
+            <div class="imageColumn">
+              <img src="{{url_for('static', filename='speedometer.png')}}" alt="Mountains" style="width:40%">
+              <p>Maximixe Network Performance</p>
+            </div>
+            <div class="imageColumn">
+            <p></p>
+            </div>
+          </div>
+
+         
+        <br>
+        
+      <p></p>
+      <div class="content">
+<h3>Optimization</h3>
+
+        <form method="POST" action="/">
+          <p>What do you want to Optimize for? (using Preloaded ESnet topology data)</p>
+        
+          <p>
+          Utilization<input type="checkbox" name="option" value="1">  <br/>
+          Loss <input type="checkbox" name="option" value="2"> <br/>
+          Throughput <input type="checkbox" name="option" value="3"> <br/>
+          Latency  <input type="checkbox" name="option" value="4"> <br/>
+            <input type="submit">
+        </p>
+        </form>
+      </div>
+    
+   </body>
+</html>

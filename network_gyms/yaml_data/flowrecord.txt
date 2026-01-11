@@ -1,0 +1,71 @@
+61.160.249.80.flow 
+
+
+Flow Record:
+  Flags        =              0x86 FLOW, Sampled
+  label        =            <none>
+  export sysid =                 1
+  size         =                96
+  first        =        1596644054 [2020-08-05 09:14:14]
+  last         =        1596644054 [2020-08-05 09:14:14]
+  msec_first   =               528
+  msec_last    =               528
+  src addr     =    198.129.224.35
+  dst addr     =     61.160.249.80
+  src port     =             59396
+  dst port     =             63600
+  fwd status   =                34
+  tcp flags    =              0x10 ...A....
+  proto        =                 6 TCP
+  (src)tos     =                 8
+  (in)packets  =              1000
+  (in)bytes    =           1500000
+  input        =               710
+  output       =               637
+  src as       =             65292
+  dst as       =             23650
+  src mask     =                28 198.129.224.32/28
+  dst mask     =                24 61.160.249.0/24
+  dst tos      =                 0
+  direction    =               255
+  ip next hop  =    198.129.100.30
+  src vlan     =               333
+  dst vlan     =                 0
+  ip router    =     198.129.245.4
+  received at  =     1596644115102 [2020-08-05 09:15:15.102]
+Flow Record:
+  Flags        =              0x86 FLOW, Sampled
+  label        =            <none>
+  export sysid =                 1
+  size         =                96
+  first        =        1596644091 [2020-08-05 09:14:51]
+  last         =        1596644091 [2020-08-05 09:14:51]
+  msec_first   =               904
+  msec_last    =               904
+  src addr     =     61.160.249.80
+  dst addr     =    198.129.224.35
+  src port     =             63600
+  dst port     =             59396
+  fwd status   =                12
+  tcp flags    =              0x10 ...A....
+  proto        =                 6 TCP
+  (src)tos     =                 0
+  (in)packets  =              1000
+  (in)bytes    =             52000
+  input        =               555
+  output       =               710
+  src as       =             23650
+  dst as       =             65292
+  src mask     =                24 61.160.249.0/24
+  dst mask     =                28 198.129.224.32/28
+  dst tos      =                 0
+  direction    =               255
+  ip next hop  =           0.0.0.0
+  src vlan     =                34
+  dst vlan     =                 0
+  ip router    =     198.129.245.4
+  received at  =     1596644153128 [2020-08-05 09:15:53.128]
+Summary: total flows: 2, total bytes: 1.6 M, total packets: 2000, avg bps: 332191, avg pps: 53, avg bpp: 776
+Time window: 2020-08-04 16:04:41 - 2020-08-05 09:19:55
+Total flows processed: 2911, Blocks skipped: 0, Bytes read: 285840
+Sys: 0.005s flows/second: 534913.6   Wall: 0.006s flows/second: 423172.0

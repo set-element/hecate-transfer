@@ -1,0 +1,118 @@
+AMES,Ames National Laboratory, SITE
+ANL,Argonne National Laboratory, SITE
+ARM,Atmospheric Radiation Measurement Climate Facility, SITE
+BNL,Brookhaven National Laboratory, SITE
+CERN,European Organization for Nuclear Research, SITE
+DOE-NNSA-ALBQ,DOE-NNSA Albuquerque Service Center, SITE
+DOE-NNSA-FORR,DOE-NNSA Headquarters Forrestal Building, SITE
+DOE-NNSA-GTN,DOE-NNSA Headquarters Germantown Building, SITE
+DOE-NNSA-IARC,DOE-NNSA Information Assurance Response Center, SITE
+DOE-NNSA-LASV,DOE NNSA Nevada site, SITE
+DOE-NNSA-LLNL,DOE-NNSA Livermore Field Office, SITE
+DOE-SC-BSO,DOE-SC Berkeley Site Office, SITE
+DOE-SC-CH,DOE-SC Chicago Office (CH), SITE
+DOE-SC-FORR,DOE-SC Headquarters Forrestal Building, SITE
+DOE-SC-FSO,DOE-SC Fermi Site Office, SITE
+DOE-SC-GTN,DOE-SC Headquarters Germantown Building, SITE
+DOE-SC-ORO,DOE SC Office - Oak Ridge National Lab, SITE
+DOE-SC-OSTI,Office of Scientific and Technical Information, SITE
+DOE-SC-SSO,DOE-SC SLAC Site Office, SITE
+DOENET-ALBQ,DOENET Albuquerque Complex, SITE
+DOENET-ANL,DOENET Argonne National Laboratory, SITE
+DOENET-DOE-GTN,DOENET Headquarters Germantown Building, SITE
+DOENET-EM-LAT,DOENET EM Los Alamos (Trinity) Office, SITE
+DOENET-EQX-ASH,DOENET Equinix Ashburn, SITE
+DOENET-EQX-DAL,DOENET Equinix Dallas, SITE
+DOENET-FORR,DOENET Headquarters Forrestal Building, SITE
+DOENET-GFO,DOENET Golden Field Office, SITE
+DOENET-ID,DOENET Idaho Operations Office, SITE
+DOENET-KCNSC,DOENET Kansas City National Security Campus, SITE
+DOENET-LAFO,DOENET Los Alamos Field Office, SITE
+DOENET-LLNL,DOENET Lawrence Livermore site, SITE
+DOENET-NNSS-NSO,DOENET Nevada National Security Site - Nevada Site Office, SITE
+DOENET-ORO,DOENET Oak Ridge, SITE
+DOENET-PANTEX,DOENET Pantex Plant, SITE
+DOENET-PPPO,DOENET Portsmouth/Paducah Project Office, SITE
+DOENET-RL,DOENET Richland Operations Office, SITE
+DOENET-SRS,DOENET Savannah River Site, SITE
+DOENET-SWPA-MO,DOENET-SWPA Springfield, SITE
+DOENET-SWPA-OK,DOENET-SWPA-Tulsa, SITE
+DOENET-WAPA-FO,DOENET WAPA Folsom Office, SITE
+DOENET-WAPA-LW,DOENET WAPA Lakewood Office, SITE
+DOENET-WAPA-PX,DOENET WAPA Phoenix Office, SITE
+ENOC_TEST,ESnet-Noc contact, SITE
+ESNET-SERVICES,ESnet Central Services, SITE
+FABRIC,FABRIC Testbed, SITE
+FNAL,Fermi National Accelerator Laboratory, SITE
+FRIB,Facility for Rare Isotope Beams, SITE
+GA,General Atomics DIII-D, SITE
+HLAN,Hanford Site LAN, SITE
+ICSI,International Computer Science Institute, SITE
+INL,Idaho National Laboratory, SITE
+IU-INT,Indiana University International Program, SITE
+JLAB,Thomas Jefferson National Accelerator Facility, SITE
+KCNSC,Kansas City National Security Campus, SITE
+KCNSC-NM,KC National Security Campus NM Operations, SITE
+LANL,Los Alamos National Laboratory, SITE
+LANL-DC,Los Alamos National Laboratory DC Office, SITE
+LANL-DC-TAMU,Los Alamos National Laboratory DC TAMU Office, SITE
+LANL-NNSS,Los Alamos National Laboratory - NNSS location, SITE
+LBNL,Lawrence Berkeley National Laboratory, SITE
+LIGO,LIGO Hanford Washington Observatory, SITE
+LLNL,Lawrence Livermore National Laboratory, SITE
+LLNL-DC,Lawrence Livermore National Laboratory DC Office, SITE
+LNS,MIT Laboratory for Nuclear Science, SITE
+MIT,Massachusetts Institute of Technology, SITE
+NERSC,National Energy Research Scientific Computing Center, SITE
+NETL-ALB,National Energy Technology Laboratory Albany, SITE
+NETL-MGN,National Energy Technology Laboratory Morgantown, SITE
+NETL-PGH,National Energy Technology Laboratory Pittsburgh, SITE
+NGA-NVIC,NGA-Nevada Intelligence Center, SITE
+NGA-SNLA,NGA-Sandia National Laboratory Albuquerque, SITE
+NGA-SW,NGA-Southwest, SITE
+NNSS,Nevada National Security Site, SITE
+NPS,Naval Postgraduate School, SITE
+NREL,National Renewable Energy Laboratory, SITE
+NREL-DC,National Renewable Energy Laboratory DC Office, SITE
+ORAU,Oak Ridge Associated Universities, SITE
+ORCC,Oak Ridge Cleanup Contractor, SITE
+ORNL,Oak Ridge National Laboratory, SITE
+PANTEX,Pantex Plant, SITE
+PNNL,Pacific Northwest National Laboratory, SITE
+PPPL,Princeton Plasma Physics Laboratory, SITE
+PSFC,MIT Plasma Science and Fusion Center, SITE
+SLAC,SLAC National Accelerator Laboratory, SITE
+SNL-DC,Sandia Lab DC Office, SITE
+SNLA,Sandia National Laboratory Albuquerque, SITE
+SNLL,Sandia National Laboratory Livermore, SITE
+SRS,Savannah River Site, SITE
+VA,Veteran's Affairs, SITE
+Y12,Y-12 National Security Complex, SITE
+ALCATOR C-MOD,Alcator C-Mod, FACILITY
+ALCF,ANL-Argonne Leadership Computing Facility (ALCF), FACILITY
+ALS,Advanced Light Source (ALS), FACILITY
+APS,Advanced Photon Source (APS), FACILITY
+ARM,Atmospheric Radiation Measurement (ARM), FACILITY
+ATF,Accelerator Test Facility (ATF), FACILITY
+ATLAS,Argonne Tandem Linac Accelerator System (ATLAS), FACILITY
+CEBAF,Continuous Electron Beam Accelerator Facility (CEBAF), FACILITY
+CFN,Center for Functional Nanomaterials (CFN), FACILITY
+CNM,Center for Nanoscale Materials (CNM), FACILITY
+CNMS,Center for Nanophase Materials Sciences (CNMS), FACILITY
+DIII-D,DIII-D National Fusion Facility, FACILITY
+EMSL,Environmental Molecular Sciences Lab (EMSL), FACILITY
+ESNET,ESnet, FACILITY
+FERMILAB,Fermilab, FACILITY
+HFIR,High Flux Isotope Reactor (HFIR), FACILITY
+JGI,Joint Genome Institute (JGI), FACILITY
+LCLS,Linac Coherent Light Source (LCLS), FACILITY
+LHC-ATLAS,ATLAS, FACILITY
+LHC-CMS,CMS, FACILITY
+NERSC,NERSC, FACILITY
+NSLS-II,National Synchrotron Light Source II (NSLS-II), FACILITY
+NSTX,National Spherical Torus Experiment (NSTX), FACILITY
+OLCF,Oak Ridge Leadership Computing Facility (OLCF), FACILITY
+RHIC,Relativistic Heavy Ion Collider (RHIC), FACILITY
+SNS,Spallation Neutron Source (SNS), FACILITY
+SSRL,Stanford Synchrotron Radiation Lightsource (SSRL), FACILITY
+TMF,The Molecular Foundary (TMF), FACILITY

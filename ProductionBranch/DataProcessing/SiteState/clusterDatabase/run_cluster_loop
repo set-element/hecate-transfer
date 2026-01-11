@@ -1,0 +1,16 @@
+#!/bin/bash
+
+cat TIMES_TEST2.6 | while read LINE
+do
+	echo "starting processing for $LINE"
+	START=`echo $LINE | awk ' { print $1 } '`
+	END=`echo $LINE | awk ' { print $2 } '`
+
+	python k-means-time.py ORNL $START $END
+	python k-means-time.py LBNL $START $END
+	python k-means-time.py CERN $START $END
+	python k-means-time.py FNAL $START $END
+	python k-means-time.py ANL  $START $END
+	sleep 10
+
+done

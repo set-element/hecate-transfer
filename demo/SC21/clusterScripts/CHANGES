@@ -1,0 +1,6 @@
+change tracking log for some why to the what
+
+10 Aug, 2021 
+Added new database tables for interface and circuits. Treat the different base objects as mostly independent, keyed off a circuit id.
+Still working out query interface to database
+Changed the idea of a timestamp from a str type in the general unixy form to an integer that has the single unit seconds removed. This will allow for more efficient boxing of data values wo/ blowing up the indexes. If we need better time resolution than < 10s, this can be re-evaluated

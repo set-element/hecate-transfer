@@ -1,0 +1,20 @@
+LBL_ORNL lbnl50-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_ornl1064-ps-lat.es.net 
+LBL_ANL lbnl50-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_anl541b-ps-lat.es.net
+LBL_FNAL lbnl50-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_fnalfcc-ps-lat.es.net
+LBL_BNL lbnl50-ps-lat.es.net_bnl515-ps-lat.es.net
+ORNL_LBL ornl1064-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_lbnl50-ps-lat.es.net
+ORNL_ANL ornl1064-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_anl541b-ps-lat.es.net
+ORNL_FNAL ornl1064-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_fnalfcc-ps-lat.es.net
+ORNL_BNL ornl1064-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_bnl515-ps-lat.es.net
+ANL_LBNL anl541b-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_lbnl50-ps-lat.es.net
+ANL_ORNL anl541b-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_ornl1064-ps-lat.es.net
+ANL_FNAL anl541b-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_fnalfcc-ps-lat.es.net
+ANL_BNL anl541b-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_bnl515-ps-lat.es.net
+FNAL_LBNL fnalfcc-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_lbnl50-ps-lat.es.net
+FNAL_ORNL fnalfcc-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_fnalfcc-ps-lat.es.net
+FNAL_ANL fnalfcc-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_anl541b-ps-lat.es.net
+FNAL_BNL fnalfcc-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_bnl515-ps-lat.es.net
+BNL_LBN bnl515-ps-lat.es.net_lbnl50-ps-lat.es.net
+BLN_ORNL bnl515-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_ornl1064-ps-lat.es.net
+BNL_ANL bnl515-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_anl541b-ps-lat.es.net
+BNL_FNAL bnl515-ps-lat.es.net_eqxch2-ps-lat.es.net eqxch2-ps-lat.es.net_bnl515-ps-lat.es.net

@@ -1,0 +1,29 @@
+index=netflow (dest_sysnum=2936) AND (protoid=1 OR protoid=6 OR protoid=17) AND bytes_in > 64 AND src_sysnum in 
+
+       [search index=netflow (dest_sysnum=2936) AND (protoid=1 OR protoid=6 OR protoid=17) AND bytes_in > 64 
+       | stats count(src_sysnum) as n by src_sysnum 
+       | where n>1000 
+       | table src_sysnum 
+       ]
+
+| eval server=if(src_port<dest_port, "src", "dest")
+| eval server_as=if(server="src",src_sysnum,dest_sysnum)
+| eval server_port=if(server="src",src_port,dest_port)
+| eval direction=if(server_as=2936,"INBOUND","OUTBOUND")
+| eval server_ip=if(server="src", src_ip, dest_ip)
+| eval client_ip=if(server="dest", src_ip, dest_ip)
+| eval server_port=if(server="src",src_port,dest_port)
+| eval client_port=if(server="dest",src_port,dest_port)
+
+| eval packets_inbound=if(direction="INBOUND", packets_in, 0)
+| eval packets_outbound=if(direction="OUTBOUND",packets_in, 0)
+| eval flows_inbound=if(direction="INBOUND", 1, 0)
+| eval flows_outbound=if(direction="OUTBOUND", 1, 0)
+| eval bytes_inbound=if(direction="INBOUND", bytes_in, 0)
+| eval bytes_outbound=if(direction="OUTBOUND", bytes_in, 0)
+| eval server_ip_inside=if(direction="INBOUND", server_ip, "X")
+| eval server_ip_outside=if(direction="OUTBOUND", server_ip, "X")
+| eval server_port_inside=if(direction="INBOUND", server_port, "X")
+| eval server_port_outside=if(direction="OUTBOUND", server_port, "X")
+
+| timechart span=1h sum(packets_inbound) as pktsInbound, stdev(packets_inbound) as SDpktsInbound, stdev(packets_outbound) as SDpktsOutbound, stdev(bytes_inbound) as SDbytesInbound, stdev(bytes_outbound) as SDbytesOutbound, sum(packets_outbound) as pktsOutbound, sum(bytes_inbound) as bytesInbound, sum(bytes_outbound) as bytesOutbound, sum(flows_inbound) as flowsInbound, sum(flows_outbound) as flowsOutbound, distinct_count(server_ip_inside) as ServIPIn, distinct_count(server_ip_outside) as ServIPOut, distinct_count(server_port_inside) as ServPortIn,distinct_count(server_port_outside) as ServPortOut by src_sysnum

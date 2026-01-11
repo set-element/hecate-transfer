@@ -1,0 +1,23 @@
+index=netflow AND (dest_sysnum=2936 OR src_sysnum=2936) 
+| eval server=if(src_port<dest_port, "src", "dest")
+| eval server_ip=if(server="src", src_ip, dest_ip)
+| eval client_ip=if(server="dest", src_ip, dest_ip)
+| eval server_bytes=if(server="src", 0, bytes_in)
+| eval client_bytes=if(server="dest", 0, bytes_in)
+| eval server_port=if(server="src",src_port,dest_port)
+| eval client_port=if(server="dest",src_port,dest_port)
+| eval server_packets=if(server="src",0,packets_in)
+| eval client_packets=if(server="dest",0,packets_in)
+| eval index=tostring(client_ip) + ":" + tostring(client_port) + ":" + tostring(server_ip) + ":" + tostring(server_port)
+| streamstats  sum(server_bytes) as ServBytes, sum(client_bytes) as ClientBytes,
+               sum(server_packets) as ServPackets, sum(client_packets) as ClientPackets,
+               min(flow_start_time_milli) as start_time, max(flow_start_time_milli) as end_time by index
+
+| where ServPackets > 2 AND ClientPackets > 2
+| eval ConnDt = end_time - start_time
+| eval ConnRatio = ServBytes/ClientBytes
+| eval ClientAvgSize = ClientBytes/ClientPackets
+| eval ClientVelocity = ClientBytes/ConnDt
+| eval ServAvgSize = ServBytes/ServPackets
+| eval ServVelocity = ServBytes/ConnDt
+| table _time, index, ConnDt,ConnRatio,ServBytes,ServPackets,ServAvgSize,ServVelocity,ClientBytes,ClientPackets,ClientAvgSize,ClientVelocity

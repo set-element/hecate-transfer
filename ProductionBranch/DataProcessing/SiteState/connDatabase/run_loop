@@ -1,0 +1,12 @@
+#!/bin/bash
+
+cat TIMES_1 | while read LINE
+do
+	echo "starting processing for $LINE"
+	START=`echo $LINE | awk ' { print $1 } '`
+	END=`echo $LINE | awk ' { print $2 } '`
+
+	python splunk_to_conn.py $START $END
+	sleep 120
+
+done

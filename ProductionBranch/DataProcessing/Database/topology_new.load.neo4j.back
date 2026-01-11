@@ -1,0 +1,85 @@
+#sites
+CREATE
+(NERSC:SITE {name:"NERSC"}),
+(LBNL:SITE {name:"LBNL"}),
+
+(PNNL:ROUTER {name:"PNNL",type:"EDGE",uplink:100}),
+(LIGO:ROUTER {name:"LIGO",type:"CORE",uplink:100}),
+(NETL-ALB:ROUTER {name:"NETL-ALB",type:"EDGE",uplink:100}),
+(SEAT:ROUTER {name:"SEAT",type:"CORE",uplink:100}),
+(SACR:ROUTER {name:"SACR",type:"CORE",uplink:100}),
+(BOIS:ROUTER {name:"BOIS",type:"CORE",uplink:100}),
+(INL:ROUTER {name:"INL",type:"EDGE",uplink:100}),
+
+(PNNL_i1:INTERFACE {name:"PNNL_i1",speed:10000}),
+(PNNL_i2:INTERFACE {name:"PNNL_i2",speed:10000}),
+(LIGO_i1:INTERFACE {name:"LIGO_i1",speed:10000}),
+(LIGO_i2:INTERFACE {name:"LIGO_i2",speed:10000}),
+(NETL-ALB_i1:INTERFACE {name:"NETL-ALB_i1",speed:10000}),
+(NETL-ALB_i2:INTERFACE {name:"NETL-ALB_i2",speed:10000}),
+(SEAT_i1:INTERFACE {name:"SEAT_i1",speed:10000}),
+(SEAT_i2:INTERFACE {name:"SEAT_i2",speed:10000}),
+(SEAT_i3:INTERFACE {name:"SEAT_i3",speed:10000}),
+(SEAT_i4:INTERFACE {name:"SEAT_i4",speed:10000}),
+(SEAT_i5:INTERFACE {name:"SEAT_i5",speed:10000}),
+(SEAT_i6:INTERFACE {name:"SEAT_i6",speed:10000}),
+(SACR_i1:INTERFACE {name:"SACR_i1",speed:10000}),
+(SACR_i2:INTERFACE {name:"SACR_i2",speed:10000}),
+(SACR_i3:INTERFACE {name:"SACR_i3",speed:10000}),
+(SACR_i4:INTERFACE {name:"SACR_i4",speed:10000}),
+(SACR_i5:INTERFACE {name:"SACR_i5",speed:10000}),
+(SACR_i6:INTERFACE {name:"SACR_i6",speed:10000}),
+(SACR_i7:INTERFACE {name:"SACR_i7",speed:10000}),
+(BOIS_i1:INTERFACE {name:"BOIS_i1",speed:10000}),
+(BOIS_i2:INTERFACE {name:"BOIS_i2",speed:10000}),
+(INL_i1:INTERFACE {name:"INL_i1",speed:10000}),
+(INL_i2:INTERFACE {name:"INL_i2",speed:10000}),
+
+(PNNL_perf1:PERFSONAR {name:"PNNL-perf1",speed:1000,ip4:"1.2.3.4"}),
+(SACR_perf1:PERFSONAR {name:"SACR-perf1",speed:1000,ip4:"1.2.3.5"}),
+
+(PNNL) -[:BUS_LINK{name:"PNNL-PNNL_i1"}] -> (PNNL_i1),
+(PNNL_i1) -[:BUS_LINK{name:"PNNL_i1-PNNL"}] -> (PNNL),
+(PNNL) -[:BUS_LINK{name:"PNNL-PNNL_i2"}] -> (PNNL_i2),
+(PNNL_i2) -[:BUS_LINK{name:"PNNL_i2-PNNL"}] -> (PNNL),
+
+(LIGO) -[:BUS_LINK{name:"LIGO-LIGO_i1"}] -> (LIGO_i1),
+(LIGO_i1) -[:BUS_LINK{name:"LIGO_i1-LIGO"}] -> (LIGO),
+(LIGO) -[:BUS_LINK{name:"LIGO-LIGO_i2"}] -> (LIGO_i2),
+(LIGO_i2) -[:BUS_LINK{name:"LIGO_i2-LIGO"}] -> (LIGO),
+
+(NETL-ALB) -[:BUS_LINK{name:"NETL-ALB-NETL-ALB_i1"}] -> (NETL-ALB_i1),
+(NETL-ALB_i1) -[:BUS_LINK{name:"NETL-ALB_i1-NETL-ALB"}] -> (NETL-ALB),
+(NETL-ALB) -[:BUS_LINK{name:"NETL-ALB-NETL-ALB_i2"}] -> (NETL-ALB_i2),
+(NETL-ALB_i2) -[:BUS_LINK{name:"NETL-ALB_i2-NETL-ALB"}] -> (NETL-ALB),
+
+(r1i1) -[:BUS_LINK{name:"r1i1-r1"}] -> (R1),
+(R1) -[:BUS_LINK{name:"r1-r1i2"}] -> (r1i2),
+(r1i2) -[:BUS_LINK{name:"r1i2-r1"}] -> (R1),
+
+(R2) -[:BUS_LINK{name:"r2-r2i1"}] -> (r2i1),
+(r2i1) -[:BUS_LINK{name:"r2i1-r2"}] -> (R2),
+(R2) -[:BUS_LINK{name:"r2-r2i2"}] -> (r2i2),
+(r2i2) -[:BUS_LINK{name:"r2i2-r2"}] -> (R2),
+
+(R3) -[:BUS_LINK{name:"r3-r3i1"}] -> (r3i1),
+(r3i1) -[:BUS_LINK{name:"r3i1-r3"}] -> (R3),
+(R3) -[:BUS_LINK{name:"r3-r3i2"}] -> (r3i2),
+(r3i2) -[:BUS_LINK{name:"r3i2-r3"}] -> (R3),
+
+(r1i1) -[:WAN_LINK{name:"r1i1->r2i1",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (r2i1),  
+(r2i1) -[:WAN_LINK{name:"r2i1->r1i1",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (r1i1),  
+(r2i2) -[:WAN_LINK{name:"r2i2->r3i1",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (r3i1),  
+(r3i1) -[:WAN_LINK{name:"r3i1->r2i2",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (r2i2),  
+
+(NERSC) -[:LAN_LINK{name:"nersc-r1i2"}] -> (r1i2),
+(r1i2) -[:LAN_LINK{name:"r1i2-nersc"}] -> (NERSC),
+(LBNL) -[:LAN_LINK{name:"lbnl-r3i2"}] -> (r3i2),
+(r3i2) -[:LAN_LINK{name:"r3i2-lbnl"}] -> (LBNL),
+
+
+(r1perf1) -[:LAN_LINK{name:"r1perf1-perf1"}] -> (R1),
+(R1) -[:LAN_LINK{name:"perf1-r1perf1"}] -> (r1perf1),
+(r3perf1) -[:LAN_LINK{name:"r3perf1-perf3"}] -> (R3),
+(R3) -[:LAN_LINK{name:"perf3-r3perf1"}] -> (r3perf1);
+

@@ -1,0 +1,20 @@
+defaults:
+  lan_link:
+    default_bw: 100
+    default_delay: 0.1ms
+    default_loss: 0.001
+regions:
+- name: region1
+- name: region2
+- name: region3
+- name: region4
+links:
+- src: region1
+  dst: region2
+- src: region2
+  dst: region4
+- src: region1
+  dst: region3
+- src: region3
+  dst: region4
+  

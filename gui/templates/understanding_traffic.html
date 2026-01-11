@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+        <style>
+                * {
+                   box-sizing: border-box;
+                }
+                .imageColumn {
+                   float: left;
+                   width: 25%;
+                   padding: 10px;
+                }
+                h1{
+                   text-align: center;
+                }
+                </style>
+    <head>
+        <title>Hecate: Traffic Engineering with Intelligence</title>
+
+    </head>
+   <body>
+    <img src="/static/sunn-pic.png" alt="esnet_image" width="1150" height="300" style="float:center">
+
+      <h1>Hecate: Traffic Processing and Cluster Generation</h1>
+<div>
+
+One way to understand the processed netflow data is to look at it in terms of clusters of variables that describe characteristics important to the routing engine. These variables can be direct measures (i.e. found in the flow records themselves) or a combination of direct measures presented as a product/sum/ratio.  As well, the process of combining flows into a connection object can provide incite as well.
+<br><br>
+The overall idea is to look for clusters of these variables that describe characteristics of connections that would benefit from an adjusted routing schema.
+
+<br><br> 
+</div>
+<table>
+<tbody>
+<tr>
+<td> <img src="{{url_for('static', filename='cluster-data.png')}}" alt="Snow" style="width:90%;vertical-align:middle">
+</td>
+<td style="text-align:left;vertical-align:top;width:50%">
+The first (and most natural) set of components to look for are <i>data</i> oriented. The components that we look at are:
+<br><br>
+
+<b>cs_psize_ratio_norm:</b> The ratio of average packet sizes for all traffic between client to server. This measures how "full" the application buffers are when the systems decide to send data. These numbers are normally a full MTU when large data transfers are happening and much smaller for more interactive traffic. The ratio is normalized in that values less than 1 are expressed as 1/n so that large asymmetries can be expressed as absolute values.
+<br><br>
+ 
+<b>cs_data_ratio_norm:</b> The same general idea except that the ratio contains the volume of data moved in either direction. The same general mechanics are taking place as for cs_psize_ratio_norm, but a slightly different characterization of the connection is being expressed.
+<br><br>
+
+<b>client_avg_size:</b> This value is the average size of the connection packet size.
+
+</td>
+</tr>
+<tr>
+<td><img src="{{url_for('static', filename='cluster-time.png')}}" alt="Snow" style="width:90%">
+</td>
+<td style="text-align:left;vertical-align:top">
+Another way to look at data is in terms of it's <i>time</i> characteristics since that is the other fundamental measurement for a data transfer. It is worth noting that there are two common measurements between this and the data-centric measurement above.
+<br><br>
+ 
+<b>cs_psize_ratio_norm:</b> The ratio of average packet sizes for all traffic between client to server. This measures how "full" the application buffers are when the systems decide to send data. These numbers are normally a full MTU when large data transfers are happening and much smaller for more interactive traffic. The ratio is normalized in that values less than 1 are expressed as 1/n so that large asymmetries can be expressed as absolute values.
+<br><br>
+ 
+<b>cs_data_ratio_norm:</b> The same general idea except that the ratio contains the volume of data moved in either direction. The same general mechanics are taking place as for cs_psize_ratio_norm, but a slightly different characterization of the connection is being expressed.
+<br><br>
+
+<b>ts_ms:</b> This is the measured length of the connection (during the sampling period) in milliseconds.
+
+
+</td>
+</tr>
+<tr>
+<td><img src="{{url_for('static', filename='box.png')}}" alt="Snow" style="width:90%">
+</td>
+<td style="text-align:left;vertical-align:top;width:50%">Using the data and time clustering described above, we can identify historical behavior between networks and use it for informing routing decisions. This is done by categorizing typical traffic between networks in one of nine categories and using them as templates for behavior.</td>
+</tr>
+</tbody>
+</table>
+
+
+	</body>
+
+</html>

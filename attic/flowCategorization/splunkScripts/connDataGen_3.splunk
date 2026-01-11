@@ -1,0 +1,41 @@
+index=netflow (dest_sysnum=2936 OR src_sysnum=2936) AND protoid = 6
+
+| eval server=if(src_port<dest_port, "src", "dest")
+| eval direction_as=if(server="src",src_sysnum,dest_sysnum)
+| eval anti_direction_as=if(server="src",dest_sysnum,src_sysnum)
+| eval direction=if(direction_as=2936,"INBOUND","OUTBOUND")
+| eval server_ip=if(server="src", src_ip, dest_ip)
+| eval client_ip=if(server="dest", src_ip, dest_ip)
+| eval server_bytes=if(server="src", 0, bytes_in)
+| eval client_bytes=if(server="dest", 0, bytes_in)
+| eval server_port=if(server="src",src_port,dest_port)
+| eval client_port=if(server="dest",src_port,dest_port)
+| eval server_packets=if(server="src",0,packets_in)
+| eval client_packets=if(server="dest",0,packets_in)
+
+| eval index=tostring(client_ip) + ":" + tostring(client_port) + ":" + tostring(server_ip) + ":" + tostring(server_port)
+
+| eventstats max(flow_end_time_milli) as end_time by index
+| eventstats min(flow_start_time_milli) as start_time by index
+| eventstats sum(server_bytes) as total_server_bytes by index
+| eventstats sum(server_packets) as total_server_packets by index
+| eventstats sum(client_packets) as total_client_packets by index
+| eventstats sum(client_bytes) as total_client_bytes by index
+
+| eval dt = end_time - start_time
+| eval total_packets = total_client_packets + total_server_packets
+| eval total_bytes = total_client_bytes + total_server_bytes
+| eval server_avg_size = if(total_server_packets>0,round(total_server_bytes/total_server_packets,0),0)
+| eval client_avg_size = if(total_client_packets>0,round(total_client_bytes/total_client_packets,0),0)
+| eval client_velocity = if(dt>0,round(total_client_bytes/dt,1),0)
+| eval server_velocity = if(dt>0,round(total_server_bytes/dt,1),0)
+| eval client_serv_ratio = if(total_server_bytes>0,round(total_client_bytes/total_server_bytes,3),0)
+| eval client_serv_size_ratio = if(server_avg_size>0,round(client_avg_size/server_avg_size,5),0)
+
+
+| where total_client_packets > 1 AND total_server_packets > 1
+| dedup index
+| table anti_direction_as,client_ip,
+        client_port,server_ip,server_port,
+        client_serv_ratio,client_serv_size_ratio,client_velocity,client_avg_size,server_velocity,server_avg_size,
+        total_packets,total_bytes,total_client_packets,total_client_bytes,total_server_packets,total_server_bytes

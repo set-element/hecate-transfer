@@ -1,0 +1,65 @@
+train data is taken from 30 minute windows on 22 march, 2021 ; 00:00 - 23:59 from splunk 
+test data taken from 25 march, 2021 ; 12:00-14:00
+
+both used the following script:
+
+index=netflow sourcetype=stream:netflow  protoid = 6 
+| fields src_ip,src_port,dest_ip,dest_port,bytes_in,src_sysnum,dest_sysnum,packets_in,flow_start_time_milli,flow_end_time_milli
+| fields - _time, _indextime, _sourcetype
+
+| eval dest_ip_preclean =if( isnull(dest_ip) ,  spath( _raw,"dest_ip{0}"),dest_ip)  
+| eval src_ip_preclean =if( isnull(src_ip) ,  spath( _raw,"src_ip{0}"),src_ip)
+| eval dest_ip_clean = if( dest_ip_preclean = "0.0.0.0",  spath( _raw,"dest_ip{1}"),dest_ip_preclean)
+| eval src_ip_clean = if( src_ip_preclean = "0.0.0.0",  spath( _raw,"src_ip{1}"),src_ip_preclean)
+
+| eval server=if(src_port<dest_port, "src", "dest")
+| eval server_ip=if(server="src", src_ip_clean, dest_ip_clean)
+| eval client_ip=if(server="dest", src_ip_clean, dest_ip_clean)
+| eval server_bytes=if(server="src", 0, bytes_in)
+| eval client_bytes=if(server="dest", 0, bytes_in)
+| eval server_port=if(server="src",src_port,dest_port)
+| eval client_port=if(server="dest",src_port,dest_port)
+| eval server_packets=if(server="src",0,packets_in)
+| eval client_packets=if(server="dest",0,packets_in)
+| eval server_sysnum=if(server="src",src_sysnum,dest_sysnum)
+| eval client_sysnum=if(server="dest",src_sysnum,dest_sysnum)
+
+| eval index=tostring(client_ip) + ":" + tostring(client_port) + ":" + tostring(server_ip) + ":" + tostring(server_port)
+
+| fields - src_ip,src_port,dest_ip,dest_port,src_sysnum,dest_sysnum,bytes_in,packets_in,_raw
+
+| streamstats max(flow_end_time_milli) as sflow_end_time_milli by index
+| streamstats min(flow_start_time_milli) as sflow_start_time_milli by index
+| streamstats sum(server_bytes) as stotal_server_bytes by index
+| streamstats sum(server_packets) as stotal_server_packets by index
+| streamstats sum(client_packets) as stotal_client_packets by index
+| streamstats sum(client_bytes) as stotal_client_bytes by index
+
+| where stotal_server_packets > 1 AND stotal_client_packets > 1
+
+| eventstats max(sflow_end_time_milli) as end_time by index
+| eventstats min(sflow_start_time_milli) as start_time by index
+| eventstats sum(stotal_server_bytes) as total_server_bytes by index
+| eventstats sum(stotal_server_packets) as total_server_packets by index
+| eventstats sum(stotal_client_packets) as total_client_packets by index
+| eventstats sum(stotal_client_bytes) as total_client_bytes by index
+
+| eval dt_ms = end_time - start_time
+| eval total_packets = total_client_packets + total_server_packets
+| eval total_bytes = total_client_bytes + total_server_bytes
+| eval server_avg_size = if(total_server_packets>0,round(total_server_bytes/total_server_packets,0),0)
+| eval client_avg_size = if(total_client_packets>0,round(total_client_bytes/total_client_packets,0),0)
+| eval client_velocity = if(dt>0,round(total_client_bytes/dt,1),0)
+| eval server_velocity = if(dt>0,round(total_server_bytes/dt,1),0)
+| eval cs_data_ratio = if(total_server_bytes>0,round(total_client_bytes/total_server_bytes,3),0)
+| eval cs_data_ratio_norm = if(cs_data_ratio<1 AND cs_data_ratio!=0,round(1/cs_data_ratio,5),cs_data_ratio)
+| eval cs_psize_ratio = if(server_avg_size>0,round(client_avg_size/server_avg_size,5),0)
+| eval cs_psize_ratio_norm = if(cs_psize_ratio<1 AND cs_psize_ratio!=0,round(1/cs_psize_ratio,5),cs_psize_ratio)
+
+| dedup index
+
+| table dt_ms,client_sysnum,server_sysnum,index,client_ip,client_port,server_ip,server_port,
+        cs_data_ratio,cs_data_ratio_norm, cs_psize_ratio,cs_psize_ratio_norm,client_velocity,client_avg_size,server_velocity,server_avg_size,
+        total_packets,total_bytes,total_client_packets,total_client_bytes,total_server_packets,total_server_bytes
+
+

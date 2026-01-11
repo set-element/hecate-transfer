@@ -1,0 +1,32 @@
+training:
+read in topology yaml
+read in monitoring 
+train Gnn
+
+output GNN and save it
+GNN produces loss, delay, jitter
+
+but we want to optimize utilization
+simulate flow categories generate 100 flows per episode 
+between src dest
+run RL in ns3 and learn how to optimize utilizattion
+end-to-end learning: info about these 2 IPs have these paths usually, time element, time of conversation, duration, 
+start time
+
+run_pretrained_hecate.py
+
+introduce real flows (a,b) 
+probability will be elephant flow - infer size and other properties
+
+call RLhecate (What to optimize use values for size and param)
+produce new label stack - call rendererSR
+produce new full path - call vlan setup NSI
+produce new cdn stack - call cdn renderer best path to move data to reduce utilization loss
+
+Ask Scott- we need a testing phase!
+Traffic classes?
+
+test
+
+
+testing

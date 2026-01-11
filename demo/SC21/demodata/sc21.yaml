@@ -1,0 +1,40 @@
+defaults:
+  lan_link:
+    default_bw: 100
+    default_delay: 0.1ms
+    default_loss: 0.001
+  wan_link:
+    default_bw: 10
+    default_delay: 10ms
+    default_loss: 0.1
+regions:
+- name: A
+- name: B
+- name: C
+- name: D
+- name: E
+links:
+- name: link1
+  src: A
+  dst: B
+- name: link6
+  src: B
+  dst: E
+- name: link2
+  src: A
+  dst: C
+- name: link3
+  src: C
+  dst: D
+- name: link5
+  src: D
+  dst: E
+- name: link4
+  src: B
+  dst: D
+- name: link7
+  src: A
+  dst: D
+- name: link8
+  src: B
+  dst: C

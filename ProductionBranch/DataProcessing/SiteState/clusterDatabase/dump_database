@@ -1,0 +1,1 @@
+sqlite3 -column -header hecate_data.db "select * from flow_metadata;"

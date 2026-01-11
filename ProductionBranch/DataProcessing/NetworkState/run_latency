@@ -1,0 +1,44 @@
+python stardust_pull_diff.py lbnl50-ps-lat.es.net eqxch2-ps-lat.es.net
+python stardust_pull_diff.py lbnl50-ps-lat.es.net bnl515-ps-lat.es.net 
+python stardust_pull_diff.py lbnl50-ps-lat.es.net newy1118th-ps-lat.es.net
+python stardust_pull_diff.py lbnl50-ps-lat.es.net newy32aoa-ps-lat.es.net
+python stardust_pull_diff.py lbnl50-ps-lat.es.net wash-ps-lat.es.net
+
+python stardust_pull_diff.py eqxch2-ps-lat.es.net lbnl50-ps-lat.es.net
+python stardust_pull_diff.py eqxch2-ps-lat.es.net fnalfcc-ps-lat.es.net
+python stardust_pull_diff.py eqxch2-ps-lat.es.net anl541b-ps-lat.es.net
+python stardust_pull_diff.py eqxch2-ps-lat.es.net bnl515-ps-lat.es.net
+python stardust_pull_diff.py eqxch2-ps-lat.es.net newy1118th-ps-lat.es.net
+python stardust_pull_diff.py eqxch2-ps-lat.es.net newy32aoa-ps-lat.es.net
+python stardust_pull_diff.py eqxch2-ps-lat.es.net wash-ps-lat.es.net
+python stardust_pull_diff.py eqxch2-ps-lat.es.net ornl1064-ps-lat.es.net
+
+python stardust_pull_diff.py fnalfcc-ps-lat.es.net eqxch2-ps-lat.es.net
+
+python stardust_pull_diff.py anl541b-ps-lat.es.net eqxch2-ps-lat.es.net
+
+python stardust_pull_diff.py bnl515-ps-lat.es.net lbnl50-ps-lat.es.net
+python stardust_pull_diff.py bnl515-ps-lat.es.net eqxch2-ps-lat.es.net
+python stardust_pull_diff.py bnl515-ps-lat.es.net newy1118th-ps-lat.es.net
+python stardust_pull_diff.py bnl515-ps-lat.es.net newy32aoa-ps-lat.es.net
+python stardust_pull_diff.py bnl515-ps-lat.es.net wash-ps-lat.es.net
+
+python stardust_pull_diff.py newy32aoa-ps-lat.es.net lbnl50-ps-lat.es.net
+python stardust_pull_diff.py newy32aoa-ps-lat.es.net eqxch2-ps-lat.es.net
+python stardust_pull_diff.py newy32aoa-ps-lat.es.net bnl515-ps-lat.es.net
+python stardust_pull_diff.py newy32aoa-ps-lat.es.net newy1118th-ps-lat.es.net
+python stardust_pull_diff.py newy32aoa-ps-lat.es.net wash-ps-lat.es.net
+
+python stardust_pull_diff.py newy1118th-ps-lat.es.net lbnl50-ps-lat.es.net
+python stardust_pull_diff.py newy1118th-ps-lat.es.net eqxch2-ps-lat.es.net
+python stardust_pull_diff.py newy1118th-ps-lat.es.net bnl515-ps-lat.es.net
+python stardust_pull_diff.py newy1118th-ps-lat.es.net newy32aoa-ps-lat.es.net
+python stardust_pull_diff.py newy1118th-ps-lat.es.net wash-ps-lat.es.net
+
+python stardust_pull_diff.py wash-ps-lat.es.net lbnl50-ps-lat.es.net
+python stardust_pull_diff.py wash-ps-lat.es.net eqxch2-ps-lat.es.net
+python stardust_pull_diff.py wash-ps-lat.es.net bnl515-ps-lat.es.net
+python stardust_pull_diff.py wash-ps-lat.es.net newy1118th-ps-lat.es.net
+python stardust_pull_diff.py wash-ps-lat.es.net newy32aoa-ps-lat.es.net
+
+python stardust_pull_diff.py ornl1064-ps-lat.es.net eqxch2-ps-lat.es.net

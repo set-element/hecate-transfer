@@ -1,0 +1,10 @@
+https://chameleoncloud.readthedocs.io/en/latest/technical/networks/networks_sdn.html
+
+use python3 install python openstack client
+
+set up isolated link between uc and tacc
+https://chameleoncloud.readthedocs.io/en/latest/technical/networks/networks_stitching.html
+
+
+/Users/mkiran/Library/Python/3.7/bin/blazar lease-create --reservation 
+   resource_type=network,network_name=my-stitchable-network,resource_properties='["==","$physical_network","exogeni"]' --start-date "2015-06-17 16:00" --end-date "2015-06-17 18

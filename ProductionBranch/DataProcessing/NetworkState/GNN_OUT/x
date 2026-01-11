@@ -1,0 +1,14 @@
+#!/bin/bash
+
+S=`ls eqxch2-ps-lat.es.net_lbnl50-ps-lat.es.net`
+
+echo -n $S
+
+echo -n "DATETIME,"
+ls *net | while read FILE
+do
+	echo -n "$FILE,"
+done
+echo
+
+

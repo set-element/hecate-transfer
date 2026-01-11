@@ -1,0 +1,29 @@
+#!/bin/bash
+#
+# create top row
+echo -n "DATETIME,"
+ls *net | while read FILE
+do
+	echo -n "$FILE,"
+done
+echo
+
+cat DATETIME | while read KEY
+do
+	echo -n "$KEY,"
+	ls *net |  while read FILE
+	do
+		DATA=`grep "$KEY" $FILE`
+		#echo "$KEY $FILE $DATA"
+		if [[ -z $DATA ]]
+		then
+			#echo "NONE"
+			OUT="NA"
+		else
+			OUT=`echo $DATA | awk ' { print $8 } '`
+		fi
+		
+		echo -n "$OUT,"
+	done
+	echo
+done

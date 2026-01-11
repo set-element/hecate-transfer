@@ -1,0 +1,44 @@
+python stardust_consolidate.py lbnl50-ps-lat.es.net eqxch2-ps-lat.es.net > GNN_OUT/lbnl50-ps-lat.es.net_eqxch2-ps-lat.es.net
+python stardust_consolidate.py lbnl50-ps-lat.es.net bnl515-ps-lat.es.net  > GNN_OUT/lbnl50-ps-lat.es.net_bnl515-ps-lat.es.net
+python stardust_consolidate.py lbnl50-ps-lat.es.net newy1118th-ps-lat.es.net > GNN_OUT/lbnl50-ps-lat.es.net_newy1118th-ps-lat.es.net
+python stardust_consolidate.py lbnl50-ps-lat.es.net newy32aoa-ps-lat.es.net > GNN_OUT/lbnl50-ps-lat.es.net_newy32aoa-ps-lat.es.net
+python stardust_consolidate.py lbnl50-ps-lat.es.net wash-ps-lat.es.net > GNN_OUT/lbnl50-ps-lat.es.net_wash-ps-lat.es.net
+
+python stardust_consolidate.py eqxch2-ps-lat.es.net lbnl50-ps-lat.es.net > GNN_OUT/eqxch2-ps-lat.es.net_lbnl50-ps-lat.es.net
+python stardust_consolidate.py eqxch2-ps-lat.es.net fnalfcc-ps-lat.es.net > GNN_OUT/eqxch2-ps-lat.es.net_fnalfcc-ps-lat.es.net
+python stardust_consolidate.py eqxch2-ps-lat.es.net anl541b-ps-lat.es.net > GNN_OUT/eqxch2-ps-lat.es.net_anl541b-ps-lat.es.net
+python stardust_consolidate.py eqxch2-ps-lat.es.net bnl515-ps-lat.es.net > GNN_OUT/eqxch2-ps-lat.es.net_bnl515-ps-lat.es.net
+python stardust_consolidate.py eqxch2-ps-lat.es.net newy1118th-ps-lat.es.net > GNN_OUT/eqxch2-ps-lat.es.net_newy1118th-ps-lat.es.net
+python stardust_consolidate.py eqxch2-ps-lat.es.net newy32aoa-ps-lat.es.net > GNN_OUT/eqxch2-ps-lat.es.net_newy32aoa-ps-lat.es.net
+python stardust_consolidate.py eqxch2-ps-lat.es.net wash-ps-lat.es.net > GNN_OUT/eqxch2-ps-lat.es.net_wash-ps-lat.es.net
+python stardust_consolidate.py eqxch2-ps-lat.es.net ornl1064-ps-lat.es.net > GNN_OUT/eqxch2-ps-lat.es.net_ornl1064-ps-lat.es.net
+
+python stardust_consolidate.py fnalfcc-ps-lat.es.net eqxch2-ps-lat.es.net > GNN_OUT/fnalfcc-ps-lat.es.net_eqxch2-ps-lat.es.net
+
+python stardust_consolidate.py anl541b-ps-lat.es.net eqxch2-ps-lat.es.net > GNN_OUT/anl541b-ps-lat.es.net_eqxch2-ps-lat.es.net
+
+python stardust_consolidate.py bnl515-ps-lat.es.net lbnl50-ps-lat.es.net > GNN_OUT/bnl515-ps-lat.es.net_lbnl50-ps-lat.es.net
+python stardust_consolidate.py bnl515-ps-lat.es.net eqxch2-ps-lat.es.net > GNN_OUT/bnl515-ps-lat.es.net_eqxch2-ps-lat.es.net
+python stardust_consolidate.py bnl515-ps-lat.es.net newy1118th-ps-lat.es.net > GNN_OUT/bnl515-ps-lat.es.net_newy1118th-ps-lat.es.net
+python stardust_consolidate.py bnl515-ps-lat.es.net newy32aoa-ps-lat.es.net > GNN_OUT/bnl515-ps-lat.es.net_newy32aoa-ps-lat.es.net
+python stardust_consolidate.py bnl515-ps-lat.es.net wash-ps-lat.es.net > GNN_OUT/bnl515-ps-lat.es.net_wash-ps-lat.es.net
+
+python stardust_consolidate.py newy32aoa-ps-lat.es.net lbnl50-ps-lat.es.net > GNN_OUT/newy32aoa-ps-lat.es.net_lbnl50-ps-lat.es.net
+python stardust_consolidate.py newy32aoa-ps-lat.es.net eqxch2-ps-lat.es.net > GNN_OUT/newy32aoa-ps-lat.es.net_eqxch2-ps-lat.es.net
+python stardust_consolidate.py newy32aoa-ps-lat.es.net bnl515-ps-lat.es.net > GNN_OUT/newy32aoa-ps-lat.es.net_bnl515-ps-lat.es.net
+python stardust_consolidate.py newy32aoa-ps-lat.es.net newy1118th-ps-lat.es.net > GNN_OUT/newy32aoa-ps-lat.es.net_newy1118th-ps-lat.es.net
+python stardust_consolidate.py newy32aoa-ps-lat.es.net wash-ps-lat.es.net > GNN_OUT/newy32aoa-ps-lat.es.net_wash-ps-lat.es.net
+
+python stardust_consolidate.py newy1118th-ps-lat.es.net lbnl50-ps-lat.es.net > GNN_OUT/newy1118th-ps-lat.es.net_lbnl50-ps-lat.es.net
+python stardust_consolidate.py newy1118th-ps-lat.es.net eqxch2-ps-lat.es.net > GNN_OUT/newy1118th-ps-lat.es.net_eqxch2-ps-lat.es.net
+python stardust_consolidate.py newy1118th-ps-lat.es.net bnl515-ps-lat.es.net > GNN_OUT/newy1118th-ps-lat.es.net_bnl515-ps-lat.es.net
+python stardust_consolidate.py newy1118th-ps-lat.es.net newy32aoa-ps-lat.es.net > GNN_OUT/newy1118th-ps-lat.es.net_newy32aoa-ps-lat.es.net
+python stardust_consolidate.py newy1118th-ps-lat.es.net wash-ps-lat.es.net > GNN_OUT/newy1118th-ps-lat.es.net_wash-ps-lat.es.net
+
+python stardust_consolidate.py wash-ps-lat.es.net lbnl50-ps-lat.es.net > GNN_OUT/wash-ps-lat.es.net_lbnl50-ps-lat.es.net
+python stardust_consolidate.py wash-ps-lat.es.net eqxch2-ps-lat.es.net > GNN_OUT/wash-ps-lat.es.net_eqxch2-ps-lat.es.net
+python stardust_consolidate.py wash-ps-lat.es.net bnl515-ps-lat.es.net > GNN_OUT/wash-ps-lat.es.net_bnl515-ps-lat.es.net
+python stardust_consolidate.py wash-ps-lat.es.net newy1118th-ps-lat.es.net > GNN_OUT/wash-ps-lat.es.net_newy1118th-ps-lat.es.net
+python stardust_consolidate.py wash-ps-lat.es.net newy32aoa-ps-lat.es.net > GNN_OUT/wash-ps-lat.es.net_newy32aoa-ps-lat.es.net
+
+python stardust_consolidate.py ornl1064-ps-lat.es.net eqxch2-ps-lat.es.net > GNN_OUT/ornl1064-ps-lat.es.net_eqxch2-ps-lat.es.net

@@ -1,0 +1,82 @@
+#sites
+CREATE
+(NERSC:SITE {name:"NERSC"}),
+(LBNL:SITE {name:"LBNL"}),
+(PNNL:SITE {name:"PNNL"}),
+(NETL_ALB:SITE {name:"NETLAB-ALB"}),
+(LIGO:SITE {name:"LIGO"}),
+(INL:SITE {name:"INL"}),
+
+(PNNL_CR6:ROUTER {name:"PNNL",type:"EDGE",uplink:100}),
+(SEAT_CR6:ROUTER {name:"SEAT",type:"CORE",uplink:100}),
+(SACR_CR6:ROUTER {name:"SACR",type:"CORE",uplink:100}),
+(BOIS_CR6:ROUTER {name:"BOIS",type:"CORE",uplink:100}),
+(INL_CR6:ROUTER {name:"INL",type:"EDGE",uplink:100}),
+(SUNN_CR6:ROUTER {name:"SUNN",type:"EDGE",uplink:100}),
+(LBNL50_CR6:ROUTER {name:"LBNL50",type:"EDGE",uplink:100}),
+(LBNL59_CR6:ROUTER {name:"LBNL59",type:"EDGE",uplink:100}),
+(SALT_CR6:ROUTER {name:"SALT",type:"EDGE",uplink:100}),
+
+
+(PNNL_perf1:PERFSONAR {name:"PNNL-perf1",speed:1000,ip4:"1.2.3.4"}),
+(SACR_perf1:PERFSONAR {name:"SACR-perf1",speed:1000,ip4:"1.2.3.5"}),
+
+(PNNL_CR6) -[:WAN_LINK{name:"PNNL->SEAT",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SEAT_CR6),  
+(SEAT_CR6) -[:WAN_LINK{name:"SEAT->PNNL",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (PNNL_CR6),  
+(PNNL_CR6) -[:WAN_LINK{name:"PNNL->BOIS",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (BOIS_CR6),  
+(BOIS_CR6) -[:WAN_LINK{name:"BOIS->PNNL",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (PNNL_CR6),  
+
+(SALT_CR6) -[:WAN_LINK{name:"SALT->BOIS",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (BOIS_CR6),  
+(BOIS_CR6) -[:WAN_LINK{name:"BOIS->SALT",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SALT_CR6),  
+(SALT_CR6) -[:WAN_LINK{name:"SALT->SACR",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SACR_CR6),  
+(SACR_CR6) -[:WAN_LINK{name:"SACR->SALT",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SALT_CR6),  
+
+(LIGO) -[:WAN_LINK{name:"LIGO->SEAT",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SEAT_CR6),  
+(SEAT_CR6) -[:WAN_LINK{name:"SEAT->LIGO",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (LIGO),  
+(LIGO) -[:WAN_LINK{name:"LIGO->BOIS",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (BOIS_CR6),  
+(BOIS_CR6) -[:WAN_LINK{name:"BOIS->LIGO",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (LIGO),  
+
+(NETL_ALB) -[:WAN_LINK{name:"NETL-ALB->SEAT",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SEAT_CR6),  
+(SEAT_CR6) -[:WAN_LINK{name:"SEAT->NETL-ALB",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (NETL_ALB),  
+
+(SEAT_CR6) -[:WAN_LINK{name:"SEAT-SACR>",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SACR_CR6),  
+(SACR_CR6) -[:WAN_LINK{name:"SACR->SEAT",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SEAT_CR6),  
+
+(SEAT_CR6) -[:WAN_LINK{name:"SEAT->BOIS",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (BOIS_CR6),  
+(BOIS_CR6) -[:WAN_LINK{name:"BOIS->SEAT",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SEAT_CR6),  
+
+(BOIS_CR6) -[:WAN_LINK{name:"BOIS->INL",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (INL_CR6),  
+(INL_CR6) -[:WAN_LINK{name:"INL->BOIS",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (BOIS_CR6),  
+(SACR_CR6) -[:WAN_LINK{name:"SACR->SUNN",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SUNN_CR6),  
+(SUNN_CR6) -[:WAN_LINK{name:"SUNN->SACR",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SACR_CR6),  
+
+(LBNL50_CR6) -[:WAN_LINK{name:"LBNL50->SUNN",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SUNN_CR6),  
+(SUNN_CR6) -[:WAN_LINK{name:"SUNN->LBNL50",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (LBNL50_CR6),  
+(LBNL50_CR6) -[:WAN_LINK{name:"LBNL50->SACR",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SACR_CR6),  
+(SACR_CR6) -[:WAN_LINK{name:"SACR->LBNL50",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (LBNL50_CR6),  
+
+(LBNL59_CR6) -[:WAN_LINK{name:"LBNL59->SUNN",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SUNN_CR6),  
+(SUNN_CR6) -[:WAN_LINK{name:"SUNN->LBNL59",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (LBNL59_CR6),  
+(LBNL59_CR6) -[:WAN_LINK{name:"LBNL59->SACR",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (SACR_CR6),  
+(SACR_CR6) -[:WAN_LINK{name:"SACR->LBNL59",speed:1000,latency:"0.3,0,0",latency_count:0,latency_real:0,loss:0.0000003,jitter:0.7}] -> (LBNL59_CR6),  
+
+(PNNL_perf1) -[:LAN_LINK{name:"pnnl-perf1"}] -> (PNNL_CR6),
+(PNNL_CR6) -[:LAN_LINK{name:"pnnl-pnnl_perf1"}] -> (PNNL_perf1),
+(SACR_perf1) -[:LAN_LINK{name:"SACR_perf1-SACR"}] -> (SACR_CR6),
+(SACR_CR6) -[:LAN_LINK{name:"SACR-SACR_perf1"}] -> (SACR_perf1),
+
+(PNNL) -[:LAN_LINK{name:"pnnl-pnnl_cr6"}] -> (PNNL_CR6),
+(PNNL_CR6) -[:LAN_LINK{name:"pnnl_cr6-pnnl_perf1"}] -> (PNNL),
+
+(INL) -[:LAN_LINK{name:"inl-inl_cr6"}] -> (INL_CR6),
+(INL_CR6) -[:LAN_LINK{name:"inl_cr6-inl"}] -> (INL),
+
+(LBNL) -[:LAN_LINK{name:"lbnl-lbnl50_cr6"}] -> (LBNL50_CR6),
+(LBNL50_CR6) -[:LAN_LINK{name:"lbnl50_cr6-lbnl_perf1"}] -> (LBNL),
+(LBNL) -[:LAN_LINK{name:"lbnl-lbnl59_cr6"}] -> (LBNL59_CR6),
+(LBNL59_CR6) -[:LAN_LINK{name:"lbnl59_cr6-lbnl_perf1"}] -> (LBNL),
+
+(NERSC) -[:LAN_LINK{name:"lbnl-lbnl50_cr6"}] -> (LBNL50_CR6),
+(LBNL50_CR6) -[:LAN_LINK{name:"lbnl50_cr6-lbnl_perf1"}] -> (NERSC),
+(NERSC) -[:LAN_LINK{name:"lbnl-lbnl59_cr6"}] -> (LBNL59_CR6),
+(LBNL59_CR6) -[:LAN_LINK{name:"lbnl59_cr6-lbnl_perf1"}] -> (NERSC);
